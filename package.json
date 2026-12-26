@@ -1,0 +1,161 @@
+{
+  "name": "open-console-ninja",
+  "displayName": "OpenConsoleNinja",
+  "description": "See console.log values, errors and network requests next to your code. Free and open source.",
+  "version": "0.1.0",
+  "publisher": "open-console-ninja",
+  "license": "MIT",
+  "private": true,
+  "keywords": [
+    "console",
+    "log",
+    "debug",
+    "inline",
+    "logpoint"
+  ],
+  "categories": [
+    "Debuggers",
+    "Visualization",
+    "Other"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "openConsoleNinja.clear",
+        "title": "Clear Values",
+        "category": "OpenConsoleNinja",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "openConsoleNinja.showLogs",
+        "title": "Show Log Viewer",
+        "category": "OpenConsoleNinja"
+      },
+      {
+        "command": "openConsoleNinja.toggle",
+        "title": "Pause or Resume",
+        "category": "OpenConsoleNinja"
+      },
+      {
+        "command": "openConsoleNinja.toggleCoverage",
+        "title": "Turn Code Coverage On or Off",
+        "category": "OpenConsoleNinja"
+      },
+      {
+        "command": "openConsoleNinja.toggleLogpoint",
+        "title": "Add or Remove Logpoint for Selection",
+        "category": "OpenConsoleNinja"
+      },
+      {
+        "command": "openConsoleNinja.copyMcp",
+        "title": "Copy MCP Configuration for AI Tools",
+        "category": "OpenConsoleNinja"
+      },
+      {
+        "command": "openConsoleNinja.menu",
+        "title": "Show Menu",
+        "category": "OpenConsoleNinja"
+      },
+      {
+        "command": "openConsoleNinja.settings",
+        "title": "Open Settings",
+        "category": "OpenConsoleNinja"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "openConsoleNinja.toggleLogpoint",
+          "group": "1_modification@90",
+          "when": "resourceLangId =~ /javascript|typescript/"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "openConsoleNinja.toggleLogpoint",
+        "key": "ctrl+alt+l",
+        "mac": "cmd+alt+l",
+        "when": "editorTextFocus && resourceLangId =~ /javascript|typescript/"
+      }
+    ],
+    "viewsContainers": {
+      "panel": [
+        {
+          "id": "openConsoleNinja",
+          "title": "OpenConsoleNinja",
+          "icon": "media/logs.svg"
+        }
+      ]
+    },
+    "views": {
+      "openConsoleNinja": [
+        {
+          "id": "openConsoleNinja.logs",
+          "name": "Log Viewer",
+          "type": "webview"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "OpenConsoleNinja",
+      "properties": {
+        "openConsoleNinja.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Collect and show runtime values. Applies to new terminals."
+        },
+        "openConsoleNinja.maxLength": {
+          "type": "number",
+          "default": 100,
+          "description": "Longest text shown next to a line.",
+          "minimum": 20,
+          "maximum": 1000
+        },
+        "openConsoleNinja.showErrors": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show uncaught errors next to the line that caused them."
+        },
+        "openConsoleNinja.showNetwork": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show network requests next to the line that made them."
+        },
+        "openConsoleNinja.codeCoverage": {
+          "type": "boolean",
+          "default": false,
+          "description": "Mark in the gutter which lines of Node.js programs have run. Applies to programs started afterwards."
+        }
+      }
+    },
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "openConsoleNinja",
+        "label": "OpenConsoleNinja"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "test:vscode": "node test/vscode/start.js",
+    "package": "npx --yes @vscode/vsce package --allow-missing-repository --no-rewrite-relative-links"
+  },
+  "preview": true,
+  "devDependencies": {
+    "acorn": "^8.14.0"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "OpenConsoleNinja: Node.js example",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}",
+        "${workspaceFolder}/example-node"
+      ]
+    },
+    {
+      "name": "OpenConsoleNinja: React (Vite) example",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}",
+        "${workspaceFolder}/example-react"
+      ]
+    },
+    {
+      "name": "OpenConsoleNinja: Next.js example",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}",
+        "${workspaceFolder}/example-next"
+      ]
+    }
+  ]
+}

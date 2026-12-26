@@ -1,0 +1,9 @@
+.vscode/**
+.github/**
+.gitignore
+.gitattributes
+CONTRIBUTING.md
+package-lock.json
+example-*/**
+test/**
+*.vsix

@@ -1,0 +1,10 @@
+node_modules/
+.next/
+dist/
+*.vsix
+*.log
+.env*
+.DS_Store
+example-next/AGENTS.md
+example-next/CLAUDE.md
+example-next/next-env.d.ts
