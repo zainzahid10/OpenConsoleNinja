@@ -7,4 +7,3 @@ package-lock.json
 example-*/**
 test/**
 *.vsix
-media/launch.mp4

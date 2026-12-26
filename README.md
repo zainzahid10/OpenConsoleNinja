@@ -4,9 +4,7 @@
 
 See `console.log` values, errors and network requests next to the line of code that made them, while your app runs. Free, open source, and everything stays on your computer.
 
-[![Watch the 35 second launch video](media/launch.jpg)](https://github.com/zainzahid10/OpenConsoleNinja/blob/main/media/launch.mp4)
-
-*Watch the 35 second video (with sound).*
+https://github.com/user-attachments/assets/4d375c93-cf56-4114-b963-91c39bc6c9c0
 
 ![Values next to the code, with coverage and the Log Viewer](media/node.png)
 
