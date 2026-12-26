@@ -4,6 +4,10 @@
 
 See `console.log` values, errors and network requests next to the line of code that made them, while your app runs. Free, open source, and everything stays on your computer.
 
+[![Watch the 35 second launch video](media/launch.jpg)](https://github.com/zainzahid10/OpenConsoleNinja/blob/main/media/launch.mp4)
+
+*Watch the 35 second video (with sound).*
+
 ![Values next to the code, with coverage and the Log Viewer](media/node.png)
 
 In a Next.js app, server and browser code side by side:
@@ -36,7 +40,7 @@ Tested on Windows with VS Code 1.151, Node.js 24, Vite 8, Next.js 16 and React 1
 
 ## Install
 
-1. Clone this repository and, in its folder, run `npm install` and `npm run package`. This makes a `.vsix` file. (Or download one from the Releases page, if there is one.)
+1. Download the `.vsix` file from the [Releases page](https://github.com/zainzahid10/OpenConsoleNinja/releases). (Or build it yourself: clone this repository and, in its folder, run `npm install` and `npm run package`.)
 2. In VS Code, run *Extensions: Install from VSIX...* and pick the `.vsix` file.
 3. Open a **new** terminal in VS Code and start your app there as usual.
 
